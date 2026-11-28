@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 60% Dominant Background: Soft Ivory derived from Krem Gading */
+  --bg-primary: #FAF5F0;
+  /* 30% Secondary Surface: Krem Gading (#EDE0D4) */
+  --bg-surface: #EDE0D4;
+  --bg-elevated: #FFFFFF;
+  /* 10% Primary Accent: Cokelat Tua (#582F0E) & Terracotta (#C27D38) */
+  --accent-primary: #582F0E;
+  --accent-primary-hover: #422209;
+  --accent-terracotta: #C27D38;
+  --accent-terracotta-hover: #A8682B;
+
+  --text-primary: #2D1B0D;
+  --text-secondary: #6E5847;
+  --border-subtle: #DFCDBE;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--bg-primary);
+  --color-oat: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-sage: var(--accent-primary);
+  --color-sage-hover: var(--accent-primary-hover);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-hover: var(--accent-terracotta-hover);
+  --color-espresso: var(--text-primary);
+  --color-slate-warm: var(--text-secondary);
+  --color-border-sand: var(--border-subtle);
+
+  --color-pastel-sky: #E9EFE5;
+  --color-pastel-sky-text: #2F4A23;
+  --color-pastel-peach: #F7E5D4;
+  --color-pastel-peach-text: #582F0E;
+  --color-pastel-lavender: #EDE0D4;
+  --color-pastel-lavender-text: #582F0E;
+  --color-pastel-butter: #F5EAD8;
+  --color-pastel-butter-text: #582F0E;
+
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
