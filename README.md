@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lokana Jepara — Direktori UMKM & Wisata Lokal Terkurasi
 
-## Getting Started
+Website direktori interaktif untuk menemukan rekomendasi kuliner pesisir, kafe ramah WFC, destinasi wisata alam, hingga sentra kerajinan ukir dan tenun ikat Troso di Kabupaten Jepara.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Beranda (`/`):** Hero section, grid kategori UMKM & wisata, widget cuaca, tempat unggulan, serta rekomendasi rute perjalanan (*itinerary*).
+- **Jelajah / Explore (`/explore`):** Pencarian, filter kategori, pengurutan (*sorting*), deteksi lokasi terdekat (*location-aware*), dan fitur **Surprise Me** untuk rekomendasi acak.
+- **Detail Tempat (`/explore/[slug]`):** Galeri foto, status jam buka real-time, kartu info sticky, sorotan harga, serta tombol bagikan.
+- **Rute Perjalanan (`/rute`):** Panduan rute kunjungan terkurasi di sekitar Jepara.
+- **Pendaftaran UMKM (`/daftar`):** Formulir pengajuan untuk pelaku usaha lokal agar dapat masuk ke dalam direktori.
+
+## Teknologi yang Digunakan
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+- **Library UI:** [React 19](https://react.dev/)
+- **Bahasa:** [TypeScript 5](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Ikon:** [Lucide React](https://lucide.dev/)
+- **Font:** `Plus Jakarta Sans` & `Inter` (`next/font/google`)
+
+## Struktur Proyek
+
+```text
+src/
+├── app/                # Halaman App Router (/, /explore, /explore/[slug], /rute, /daftar)
+├── components/         # Komponen UI modular (home, explore, detail, daftar, layout, ui)
+├── data/               # Data statis tempat (places.ts) & rute (itineraries.ts)
+├── types/              # Definisi tipe TypeScript (place.ts)
+└── utils/              # Utilitas jarak, waktu/jam buka, dan styling kategori
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Menjalankan Secara Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/affanfahrezi45/katalog-umkm.git
+   cd katalog-umkm
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Jalankan server development**
+   ```bash
+   npm run dev
+   ```
+   Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Script Tersedia
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Perintah | Kegunaan |
+| :--- | :--- |
+| `npm run dev` | Menjalankan server development |
+| `npm run build` | Build aplikasi untuk produksi |
+| `npm run start` | Menjalankan hasil build produksi |
+| `npm run lint` | Menjalankan pemeriksaan ESLint |
